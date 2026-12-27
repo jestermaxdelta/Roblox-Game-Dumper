@@ -42,10 +42,10 @@ Tested with stand-in games and in four live games with Potassium.
 - The second dumper in `v2/` is gone. Its good ideas are in `dump.lua`.
 
 **Speed graph**
-- The readme shows the newest dump second by second, and the newest time of every game. Older versions are not in it any more.
+- The readme shows the newest time of every game. Older versions are not in it any more.
 
 **Known problem**
-- In one of six live dumps Roblox crashed near the end, inside its own code. The reason is not known yet.
+- In one of nine live dumps Roblox crashed near the end, inside its own code. The reason is not known yet.
 
 ## 1.0.0
 

@@ -6,7 +6,7 @@
 
 # The speed graph
 
-The Windows updater looks for finished dumps every minute while you are signed in. The graph shows the newest dump, second by second. The table below it has the newest dump of every game. Both show only the newest version of the dumper.
+The Windows updater looks for finished dumps every minute while you are signed in. The graph has one bar for the newest dump of every game, and only for the newest version of the dumper. With more than eight games it shows the eight newest, and the table has all of them. While there is only one game, the graph shows its dump second by second.
 
 ## Set up this checkout
 
@@ -27,7 +27,7 @@ If your reports live elsewhere, pass `-Dumps 'C:\path\to\game dumps'` to the ins
 ## What counts
 
 - The updater reads `summary.txt` in that folder and its immediate subfolders. It waits five seconds after the last write and skips unfinished, failed and empty dumps, and dumps with a file that could not be written.
-- The steps come from the line `Time per step`. The end of the scripts is the time at which the last file in `scripts/` was written.
+- The steps of a single game come from the line `Time per step`. The end of the scripts is the time at which the last file in `scripts/` was written.
 - Each timestamped folder counts once, including folders with a same-second suffix. For a reused output folder, each new report counts as a dump.
 - Local history lives in `%LOCALAPPDATA%\GameDumperCharts\history.json` and survives the deletion of old dumps. Keep that file if you move computers. Dumps on another computer do not count by themselves.
 

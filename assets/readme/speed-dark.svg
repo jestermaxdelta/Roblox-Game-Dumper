@@ -1,38 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="372" viewBox="0 0 880 372" role="img" aria-labelledby="title desc">
-  <title id="title">Rarity RNG: 8.3 s for 71,721 objects</title>
-  <desc id="desc">Find every object: from 0.3 to 0.8 seconds. Save the scripts: from 0.8 to 3.5 seconds. Save every setting: from 0.8 to 8.1 seconds. Link scripts and remotes: from 8.1 to 8.3 seconds.</desc>
-  <rect x="0.5" y="0.5" width="879" height="371" rx="12" fill="#0d1117" stroke="#3d444d"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="428" viewBox="0 0 880 428" role="img" aria-labelledby="title desc">
+  <title id="title">4 games, each saved in 5 to 21 s</title>
+  <desc id="desc">Roll a Username: 5.2 s for 32,350 objects. Rarity RNG: 8.3 s for 71,721 objects. Build an AI: 9.1 s for 55,198 objects. Adopt Me!: 21 s for 81,778 objects.</desc>
+  <rect x="0.5" y="0.5" width="879" height="427" rx="12" fill="#0d1117" stroke="#3d444d"/>
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
-    <text x="32" y="44" font-size="15" font-weight="600" fill="#f0f6fc" text-anchor="start">Rarity RNG saved in</text>
-    <text x="30" y="102" font-size="56" font-weight="600" fill="#f0f6fc" text-anchor="start" letter-spacing="-1.5">8.3 s</text>
-    <text x="486" y="80" font-size="24" font-weight="600" fill="#f0f6fc" text-anchor="start">71,721</text>
-    <text x="486" y="101" font-size="13" font-weight="400" fill="#9198a1" text-anchor="start">objects</text>
-    <text x="616" y="80" font-size="24" font-weight="600" fill="#f0f6fc" text-anchor="start">331</text>
-    <text x="616" y="101" font-size="13" font-weight="400" fill="#9198a1" text-anchor="start">scripts</text>
-    <text x="730" y="80" font-size="24" font-weight="600" fill="#f0f6fc" text-anchor="start">8,683</text>
+    <text x="32" y="44" font-size="15" font-weight="600" fill="#f0f6fc" text-anchor="start">A whole game saved in</text>
+    <text x="30" y="102" font-size="56" font-weight="600" fill="#f0f6fc" text-anchor="start" letter-spacing="-1.5">5 to 21 s</text>
+    <text x="506" y="80" font-size="24" font-weight="600" fill="#f0f6fc" text-anchor="start">4</text>
+    <text x="506" y="101" font-size="13" font-weight="400" fill="#9198a1" text-anchor="start">games</text>
+    <text x="594" y="80" font-size="24" font-weight="600" fill="#f0f6fc" text-anchor="start">241,047</text>
+    <text x="594" y="101" font-size="13" font-weight="400" fill="#9198a1" text-anchor="start">objects</text>
+    <text x="730" y="80" font-size="24" font-weight="600" fill="#f0f6fc" text-anchor="start">5,597</text>
     <text x="730" y="101" font-size="13" font-weight="400" fill="#9198a1" text-anchor="start">objects per second</text>
-    <path d="M220.5 150V310" stroke="#232a33"/>
-    <text x="220.5" y="329" font-size="12" font-weight="400" fill="#9198a1" text-anchor="middle" font-variant-numeric="tabular-nums">0 s</text>
-    <path d="M359.5 150V310" stroke="#232a33"/>
-    <text x="359.5" y="329" font-size="12" font-weight="400" fill="#9198a1" text-anchor="middle" font-variant-numeric="tabular-nums">2</text>
-    <path d="M499.5 150V310" stroke="#232a33"/>
-    <text x="499.5" y="329" font-size="12" font-weight="400" fill="#9198a1" text-anchor="middle" font-variant-numeric="tabular-nums">4</text>
-    <path d="M638.5 150V310" stroke="#232a33"/>
-    <text x="638.5" y="329" font-size="12" font-weight="400" fill="#9198a1" text-anchor="middle" font-variant-numeric="tabular-nums">6</text>
-    <path d="M778.5 150V310" stroke="#232a33"/>
-    <text x="778.5" y="329" font-size="12" font-weight="400" fill="#9198a1" text-anchor="middle" font-variant-numeric="tabular-nums">8</text>
-    <text x="32" y="176" font-size="14" font-weight="400" fill="#f0f6fc" text-anchor="start">Find every object</text>
-    <rect x="243.7" y="164" width="31.4" height="14" rx="4" fill="#338ced"/>
-    <text x="283.09" y="175.5" font-size="13" font-weight="400" fill="#9198a1" text-anchor="start" paint-order="stroke" stroke="#0d1117" stroke-width="5" stroke-linejoin="round">0.5 s</text>
-    <text x="32" y="214" font-size="14" font-weight="400" fill="#f0f6fc" text-anchor="start">Save the scripts</text>
-    <rect x="275.1" y="202" width="186.2" height="14" rx="4" fill="#338ced"/>
-    <text x="469.278" y="213.5" font-size="13" font-weight="400" fill="#9198a1" text-anchor="start" paint-order="stroke" stroke="#0d1117" stroke-width="5" stroke-linejoin="round">2.7 s</text>
-    <text x="32" y="252" font-size="14" font-weight="400" fill="#f0f6fc" text-anchor="start">Save every setting</text>
-    <rect x="275.1" y="240" width="512.5" height="14" rx="4" fill="#338ced"/>
-    <text x="795.632" y="251.5" font-size="13" font-weight="400" fill="#9198a1" text-anchor="start" paint-order="stroke" stroke="#0d1117" stroke-width="5" stroke-linejoin="round">7.4 s</text>
-    <text x="32" y="290" font-size="14" font-weight="400" fill="#f0f6fc" text-anchor="start">Link scripts and remotes</text>
-    <rect x="787.6" y="278" width="8.4" height="14" rx="4" fill="#338ced"/>
-    <text x="804" y="289.5" font-size="13" font-weight="400" fill="#9198a1" text-anchor="start" paint-order="stroke" stroke="#0d1117" stroke-width="5" stroke-linejoin="round">0.1 s</text>
-    <text x="32" y="356" font-size="12" font-weight="400" fill="#9198a1" text-anchor="start">Newest dump, Game Dumper 1.1.0</text>
+    <path d="M250.5 150V366" stroke="#232a33"/>
+    <text x="250.5" y="385" font-size="12" font-weight="400" fill="#9198a1" text-anchor="middle" font-variant-numeric="tabular-nums">0 s</text>
+    <path d="M383.5 150V366" stroke="#232a33"/>
+    <text x="383.5" y="385" font-size="12" font-weight="400" fill="#9198a1" text-anchor="middle" font-variant-numeric="tabular-nums">5</text>
+    <path d="M515.5 150V366" stroke="#232a33"/>
+    <text x="515.5" y="385" font-size="12" font-weight="400" fill="#9198a1" text-anchor="middle" font-variant-numeric="tabular-nums">10</text>
+    <path d="M648.5 150V366" stroke="#232a33"/>
+    <text x="648.5" y="385" font-size="12" font-weight="400" fill="#9198a1" text-anchor="middle" font-variant-numeric="tabular-nums">15</text>
+    <path d="M781.5 150V366" stroke="#232a33"/>
+    <text x="781.5" y="385" font-size="12" font-weight="400" fill="#9198a1" text-anchor="middle" font-variant-numeric="tabular-nums">20</text>
+    <text x="32" y="173" font-size="14" font-weight="400" fill="#f0f6fc" text-anchor="start">Roll a Username</text>
+    <text x="32" y="191" font-size="12" font-weight="400" fill="#9198a1" text-anchor="start">32,350 objects, 609 scripts</text>
+    <path d="M250.0 169h133.2q4 0 4 4v6q0 4 -4 4h-133.2z" fill="#338ced"/>
+    <text x="395.163" y="180.5" font-size="13" font-weight="400" fill="#9198a1" text-anchor="start" paint-order="stroke" stroke="#0d1117" stroke-width="5" stroke-linejoin="round">5.2 s</text>
+    <text x="32" y="225" font-size="14" font-weight="400" fill="#f0f6fc" text-anchor="start">Rarity RNG</text>
+    <text x="32" y="243" font-size="12" font-weight="400" fill="#9198a1" text-anchor="start">71,721 objects, 331 scripts</text>
+    <path d="M250.0 221h215.1q4 0 4 4v6q0 4 -4 4h-215.1z" fill="#338ced"/>
+    <text x="477.143" y="232.5" font-size="13" font-weight="400" fill="#9198a1" text-anchor="start" paint-order="stroke" stroke="#0d1117" stroke-width="5" stroke-linejoin="round">8.3 s</text>
+    <text x="32" y="277" font-size="14" font-weight="400" fill="#f0f6fc" text-anchor="start">Build an AI</text>
+    <text x="32" y="295" font-size="12" font-weight="400" fill="#9198a1" text-anchor="start">55,198 objects, 1,429 scripts</text>
+    <path d="M250.0 273h236.4q4 0 4 4v6q0 4 -4 4h-236.4z" fill="#338ced"/>
+    <text x="498.367" y="284.5" font-size="13" font-weight="400" fill="#9198a1" text-anchor="start" paint-order="stroke" stroke="#0d1117" stroke-width="5" stroke-linejoin="round">9.1 s</text>
+    <text x="32" y="329" font-size="14" font-weight="400" fill="#f0f6fc" text-anchor="start">Adopt Me!</text>
+    <text x="32" y="347" font-size="12" font-weight="400" fill="#9198a1" text-anchor="start">81,778 objects, 5,225 scripts</text>
+    <path d="M250.0 325h542.0q4 0 4 4v6q0 4 -4 4h-542.0z" fill="#338ced"/>
+    <text x="804" y="336.5" font-size="13" font-weight="400" fill="#9198a1" text-anchor="start" paint-order="stroke" stroke="#0d1117" stroke-width="5" stroke-linejoin="round">21 s</text>
+    <text x="32" y="412" font-size="12" font-weight="400" fill="#9198a1" text-anchor="start">Newest dump of each game, Game Dumper 1.1.0</text>
   </g>
 </svg>

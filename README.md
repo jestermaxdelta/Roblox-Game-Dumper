@@ -4,7 +4,7 @@ Game Dumper is a script that writes down what your Roblox client can see of a ga
 
 You need an executor, a program that runs scripts in your Roblox client. Roblox does not allow executors, so your account is at risk whenever you use one. This one was made and tried with Potassium. Other executors have not been tried.
 
-**This is version 1.1.0.** It passed its own tests and was tried in four live games. **In one of six live dumps Roblox crashed** near the end. We have not found the reason yet, so do not run it while something in the game must not stop.
+**This is version 1.1.0.** It passed its own tests and was tried in four live games. **In one of nine live dumps Roblox crashed** near the end. We have not found the reason yet, so do not run it while something in the game must not stop.
 
 Use it for your own games, or for games you may copy.
 
@@ -21,7 +21,7 @@ Use it for your own games, or for games you may copy.
 
 1. **Join the game.**
 2. **Copy the script.** Open [`dump.lua`](dump.lua). At the top right of the file, next to **Raw**, press the icon with the two squares (**Copy raw file**). Then paste it into your executor.
-3. **Run it** with the run button of your executor. A small message in the game says **Saving**, and later one says **Done**. Missed it? Press `F9`, the last lines say it too. A large game took [8 seconds](#how-long-it-takes).
+3. **Run it** with the run button of your executor. A small message in the game says **Saving**, and later one says **Done**. Missed it? Press `F9`, the last lines say it too. Large games took [5 to 21 seconds](#how-long-it-takes).
 
 Your files are now on your PC. With Potassium, press `Win + R`, paste this line and press Enter:
 
@@ -73,22 +73,28 @@ The [guide](GUIDE.md#the-files-of-a-dump) explains every file.
 
 ## How long it takes
 
-This is the newest dump, second by second. The scripts and the settings are saved at the same time.
-
 <!-- speed-charts:start -->
+
+Each bar is the newest dump of one game, with version 1.1.0.
 
 <picture>
   <source media="(prefers-color-scheme: dark) and (max-width: 620px)" srcset="assets/readme/speed-dark-small.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/readme/speed-dark.svg">
   <source media="(prefers-color-scheme: light) and (max-width: 620px)" srcset="assets/readme/speed-light-small.svg">
-  <img alt="A dump of Rarity RNG took 8.3 s for 71,721 objects. Find every object: second 0.3 to 0.8. Save the scripts: second 0.8 to 3.5. Save every setting: second 0.8 to 8.1. Link scripts and remotes: second 8.1 to 8.3." src="assets/readme/speed-light.svg" width="100%">
+  <img alt="4 games. Roll a Username: 5.2 s for 32,350 objects. Rarity RNG: 8.3 s for 71,721 objects. Build an AI: 9.1 s for 55,198 objects. Adopt Me&#33;: 21 s for 81,778 objects." src="assets/readme/speed-light.svg" width="100%">
 </picture>
 
-The newest dump of every game, with version 1.1.0:
+<details>
+<summary>The numbers as a table</summary>
 
 | Game | Objects | Scripts | Time |
 | --- | ---: | ---: | ---: |
-| Rarity RNG | 71,721 | 331 | **8.3 s** |
+| Roll a Username | 32,350 | 609 | 5.2 s |
+| Rarity RNG | 71,721 | 331 | 8.3 s |
+| Build an AI | 55,198 | 1,429 | 9.1 s |
+| Adopt Me&#33; | 81,778 | 5,225 | 21 s |
+
+</details>
 
 <!-- speed-charts:end -->
 
@@ -123,7 +129,7 @@ Your executor could not turn that script into readable code, so the raw form was
 Yes: the names and user ids of the players who were on the server, and your own name. They can be in many of the files. Look through a dump before you give it to somebody.
 
 **How big is a dump?**
-Four live dumps with this version had 63 to 108 MB. Most of that is the list of all settings in `data/`.
+The dumps of four live games had 54 to 143 MB. Most of that is the list of all settings in `data/`.
 
 ## When something goes wrong
 
@@ -136,7 +142,7 @@ Four live dumps with this version had 63 to 108 MB. Most of that is the list of 
 | `FAILED: could not write to <folder> (<reason>). Is the disk full? Nothing was saved.` | Make room on your disk and run it again. |
 | `Problem, 3 times: ...` | Something was left out, but the dump goes on. `summary.txt` has the list. |
 
-**Roblox closes in the middle of a dump.** That happened in one of our six live dumps. What was saved until then is in the folder: there it was every script and 98 % of the objects. `summary.txt` then says `NOT FINISHED`. Join the game again and run it once more.
+**Roblox closes in the middle of a dump.** That happened in one of our nine live dumps. What was saved until then is in the folder: there it was every script and 98 % of the objects. `summary.txt` then says `NOT FINISHED`. Join the game again and run it once more.
 
 **You see no message at all.** Press `F9` and look for lines that begin with `[dump]` and the time. No such line? Then the script did not start. Copy `dump.lua` again, paste the whole file without changes and run it.
 

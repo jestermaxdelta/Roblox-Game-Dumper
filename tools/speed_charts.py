@@ -170,6 +170,7 @@ THEMES = {
     "light": dict(surface="#ffffff", border="#d1d9e0", ink="#1f2328", soft="#59636e", grid="#e4e8ec", bar="#257de0"),
     "dark": dict(surface="#0d1117", border="#3d444d", ink="#f0f6fc", soft="#9198a1", grid="#232a33", bar="#338ced"),
 }
+MOST_BARS = 8
 FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
 
 
@@ -187,10 +188,23 @@ def ticks(total):
     return [step * i for i in range(int(total / step) + 1)]
 
 
-def chart(run, version, theme, small):
+def span_text(games):
+    """The shortest and the longest time, "5 to 21 s"."""
+    low, high = (pick(run["seconds"] for run in games) for pick in (min, max))
+    if high >= 99.5:
+        return f"{seconds_text(low)} to {seconds_text(high)}"
+    low, high = f"{low:.0f}", f"{high:.0f}"
+    return f"{low} s" if low == high else f"{low} to {high} s"
+
+
+def chart(games, version, theme, small):
+    """One game: its dump, step by step. More games: one bar for each, the shortest first."""
     c = THEMES[theme]
-    rows = lanes(run)
-    total = run["seconds"]
+    run = games[0]
+    many = len(games) > 1
+    shown = sorted(games[:MOST_BARS], key=lambda g: g["seconds"])
+    rows = [(g["title"], 0, g["seconds"], g) for g in shown] if many else [(*lane, None) for lane in lanes(run)]
+    total = shown[-1]["seconds"] if many else run["seconds"]
     out = []
 
     def text(x, y, size, value, color="ink", weight=400, anchor="start", extra=""):
@@ -198,21 +212,28 @@ def chart(run, version, theme, small):
                    f'text-anchor="{anchor}"{extra}>{escape(value)}</text>')
 
     if small:
-        width, left, right, top, row, bar = 400, 22, 378, 208, 48, 12
+        width, left, right, top, row, bar = 400, 22, 378, 208, 52 if many else 48, 12
         x0, x1 = left, right - 48
         title, hero, stats, stat_y, stat_size = 36, 88, (22, 142, 250), 134, 19
     else:
-        width, left, right, top, row, bar = 880, 32, 848, 158, 38, 14
-        x0, x1 = 220, right - 52
+        width, left, right, top, row, bar = 880, 32, 848, 158, 52 if many else 38, 14
+        x0, x1 = 250 if many else 220, right - 52
         title, hero, stats, stat_y, stat_size = 44, 102, (486, 616, 730), 80, 24
     bottom = top + row * len(rows)
     height = bottom + (62 if rows else 16)
 
-    text(left, title, 14 if small else 15, shorten(run["title"], 30 if small else 40) + " saved in", "ink", 600)
-    text(left - 2, hero, 50 if small else 56, seconds_text(total), "ink", 600, extra=' letter-spacing="-1.5"')
-    numbers = [(f"{run['objects']:,}", "objects"), (f"{run['objects'] / total:,.0f}", "objects per second")]
-    if run.get("scripts"):
-        numbers.insert(1, (f"{run['scripts'][1]:,}", "scripts"))
+    objects = sum(g["objects"] for g in games)
+    speed = f"{objects / sum(g['seconds'] for g in games):,.0f}"
+    if many:
+        text(left, title, 14 if small else 15, "A whole game saved in", "ink", 600)
+        numbers = [(f"{len(games)}", "games"), (f"{objects:,}", "objects"), (speed, "objects per second")]
+        stats = (22, 112, 250) if small else (506, 594, 730)
+    else:
+        text(left, title, 14 if small else 15, shorten(run["title"], 30 if small else 40) + " saved in", "ink", 600)
+        numbers = [(f"{objects:,}", "objects"), (speed, "objects per second")]
+        if run.get("scripts"):
+            numbers.insert(1, (f"{run['scripts'][1]:,}", "scripts"))
+    text(left - 2, hero, 50 if small else 56, span_text(games) if many else seconds_text(total), "ink", 600, extra=' letter-spacing="-1.5"')
     for x, (value, label) in zip(stats, numbers):
         text(x, stat_y, stat_size, value, "ink", 600)
         text(x, stat_y + 21, 12 if small else 13, label, "soft")
@@ -229,23 +250,40 @@ def chart(run, version, theme, small):
             out.append(f'  <path d="M{x} {top - 8}V{bottom}" stroke="{c["grid"]}"/>')
             text(x, bottom + 19, 12, f"{second} s" if second == 0 else f"{second:g}", "soft", anchor="middle" if second or not small else "start",
                  extra=' font-variant-numeric="tabular-nums"')
-    for i, (name, start, end) in enumerate(rows):
+    for i, (name, start, end, g) in enumerate(rows):
         y = top + row * i
-        middle = y + (28 if small else 13)
+        middle = y + (28 if small else 18 if g else 13)
+        size = ""
+        if g:
+            name = shorten(name, 22)
+            size = f"{g['objects']:,} objects" + (f", {g['scripts'][1]:,} scripts" if g.get("scripts") else "")
         if small:
             text(left, y + 13, 13, name, extra=clear)
+            if size:
+                text(right, y + 13, 12, size, "soft", anchor="end", extra=clear)
         else:
-            text(left, middle + 5, 14, name)
+            text(left, middle - 3 if size else middle + 5, 14, name)
+            if size:
+                text(left, middle + 15, 12, size, "soft")
         # A step of a tenth of a second still has to be visible.
         w = max(at(end) - at(start), 4)
         x = min(at(start), x1 - w)
-        out.append(f'  <rect x="{x:.1f}" y="{middle - bar / 2:g}" width="{w:.1f}" height="{bar}" rx="{min(4, w / 2):g}" fill="{c["bar"]}"/>')
+        r = min(4, w / 2)
+        if g:  # It grows out of the zero line, so only the far end is round.
+            out.append(f'  <path d="M{x:.1f} {middle - bar / 2:g}h{w - r:.1f}q{r:g} 0 {r:g} {r:g}v{bar - 2 * r:g}q0 {r:g} {-r:g} {r:g}h{r - w:.1f}z" fill="{c["bar"]}"/>')
+        else:
+            out.append(f'  <rect x="{x:.1f}" y="{middle - bar / 2:g}" width="{w:.1f}" height="{bar}" rx="{r:g}" fill="{c["bar"]}"/>')
         text(x + w + 8, middle + 4.5, 13, seconds_text(max(end - start, 0.1)), "soft", extra=clear)
     if rows:
-        text(left, height - 16, 12, f"Newest dump, Game Dumper {version}", "soft")
+        what = "Newest dump" if not many else "Newest dump of each game" if len(shown) == len(games) else f"The {len(shown)} newest games"
+        text(left, height - 16, 12, f"{what}, Game Dumper {version}", "soft")
 
-    label = f"{run['title']}: {seconds_text(total)} for {run['objects']:,} objects"
-    detail = ". ".join(f"{name}: from {start:.1f} to {end:.1f} seconds" for name, start, end in rows)
+    if many:
+        label = f"{len(games)} games, each saved in {span_text(games)}"
+        detail = ". ".join(f"{g['title']}: {seconds_text(g['seconds'])} for {g['objects']:,} objects" for g in shown)
+    else:
+        label = f"{run['title']}: {seconds_text(total)} for {run['objects']:,} objects"
+        detail = ". ".join(f"{name}: from {start:.1f} to {end:.1f} seconds" for name, start, end, _ in rows)
     return "\n".join([
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
         f'  <title id="title">{escape(label)}</title>', f'  <desc id="desc">{escape(detail)}.</desc>',
@@ -261,25 +299,36 @@ def markdown_title(title):
 
 
 def section(version, games):
-    run = games[0]
-    alt = " ".join([f"A dump of {markdown_title(run['title'])} took {seconds_text(run['seconds'])} for {run['objects']:,} objects.",
-                    *(f"{name}: second {start:.1f} to {end:.1f}." for name, start, end in lanes(run))])
+    table = sorted(games, key=lambda g: g["seconds"])
+    if len(games) > 1:
+        intro = f"Each bar is the newest dump of one game, with version {version}."
+        alt = f"{len(games)} games. " + " ".join(f"{markdown_title(g['title'])}: {seconds_text(g['seconds'])} for {g['objects']:,} objects." for g in table)
+    else:
+        run = games[0]
+        intro = f"The newest dump with version {version}, second by second. The scripts and the settings are saved at the same time."
+        alt = " ".join([f"A dump of {markdown_title(run['title'])} took {seconds_text(run['seconds'])} for {run['objects']:,} objects.",
+                        *(f"{name}: second {start:.1f} to {end:.1f}." for name, start, end in lanes(run))])
     sources = "\n".join(f'  <source media="(prefers-color-scheme: {theme}){" and (max-width: 620px)" if small else ""}" srcset="{PICTURES[theme, small]}">'
                         for theme, small in (("dark", True), ("dark", False), ("light", True)))
     rows = "\n".join(f"| {markdown_title(g['title'])} | {g['objects']:,} | "
-                     f"{'{:,}'.format(g['scripts'][1]) if g.get('scripts') else '-'} | **{seconds_text(g['seconds'])}** |" for g in games)
+                     f"{'{:,}'.format(g['scripts'][1]) if g.get('scripts') else '-'} | {seconds_text(g['seconds'])} |" for g in table)
     return f"""{START}
+
+{intro}
 
 <picture>
 {sources}
   <img alt="{alt}" src="{PICTURES['light', False]}" width="100%">
 </picture>
 
-The newest dump of every game, with version {version}:
+<details>
+<summary>The numbers as a table</summary>
 
 | Game | Objects | Scripts | Time |
 | --- | ---: | ---: | ---: |
 {rows}
+
+</details>
 
 {END}"""
 
@@ -289,10 +338,10 @@ def render(readme, runs):
         raise ValueError("Expected one marked speed chart section")
     old = readme[readme.index(START):readme.index(END) + len(END)]
     version, games = newest(runs)
-    if f"with version {version}:" in old and len(games) < sum(line.startswith("| ") for line in old.splitlines()) - 2:
+    if f"with version {version}" in old and len(games) < sum(line.startswith("| ") for line in old.splitlines()) - 2:
         raise ValueError("History is missing games already in the README. Restore history.json first.")
     return {"README.md": readme.replace(old, section(version, games)),
-            **{name: chart(games[0], version, theme, small) for (theme, small), name in PICTURES.items()}}
+            **{name: chart(games, version, theme, small) for (theme, small), name in PICTURES.items()}}
 
 
 # Only this repository may receive automated commits. It is public, and so are the names of the games in the table.
