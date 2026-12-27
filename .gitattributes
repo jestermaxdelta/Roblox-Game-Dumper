@@ -1,1 +1,3 @@
 * text=auto eol=lf
+/tests export-ignore
+/rights/test_check.py export-ignore

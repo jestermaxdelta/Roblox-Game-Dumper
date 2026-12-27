@@ -167,6 +167,8 @@ All of it runs on your PC with [lune](https://github.com/lune-org/lune) 0.11.1, 
 
 ### The tests
 
+Use a full Git clone for the tests and benchmarks. The source ZIP skips these files.
+
 ```sh
 lune run tests/harness.lua
 ```
