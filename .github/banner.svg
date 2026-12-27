@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 300" role="img" aria-labelledby="t d">
+  <title id="t">Game Dumper: saves what your client can see of a Roblox game as text files</title>
+  <desc id="d">The folder of one dump, with the files summary.txt, tree.txt, remotes.txt, scripts.txt and assets.txt and the folders scripts and data.</desc>
+  <!-- The game name is invented. Below 640 px (a phone) the .phone group is shown instead of .wide. -->
+  <style>
+    text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #b4b4ba; }
+    .title { font-weight: 600; fill: #f2f2f4; }
+    .file { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; fill: #e4e4e8; }
+    .folder { fill: #e8b75a; }
+    .phone { display: none; }
+    @media (max-width: 640px) { .wide { display: none; } .phone { display: inline; } }
+  </style>
+
+  <clipPath id="card"><rect width="840" height="300" rx="12"/></clipPath>
+
+  <g class="wide">
+    <g clip-path="url(#card)">
+      <rect width="840" height="300" fill="#1c1c1f"/>
+      <rect x="392" width="448" height="300" fill="#121214"/>
+      <path d="M392 0V300" stroke="#3a3a3f"/>
+    </g>
+    <text class="title" x="40" y="132" font-size="42">Game Dumper</text>
+    <g font-size="18">
+      <text x="41" y="172">Saves what your client can see</text>
+      <text x="41" y="198">of a Roblox game as text files.</text>
+    </g>
+
+    <path d="M430 62V247M430 72h12M430 97h12M430 122h12M430 147h12M430 172h12M430 197h12M430 247h12M456 211V222h12" transform="translate(0 .5)" fill="none" stroke="#55555c"/>
+    <g font-size="14">
+      <text class="file folder" x="424" y="52">Lantern Harbor_2026-12-27_14-05-12/</text>
+      <text class="file" x="450" y="77">summary.txt</text>
+      <text class="file" x="450" y="102">tree.txt</text>
+      <text class="file" x="450" y="127">remotes.txt</text>
+      <text class="file" x="450" y="152">scripts.txt</text>
+      <text class="file" x="450" y="177">assets.txt</text>
+      <text class="file folder" x="450" y="202">scripts/</text>
+      <text class="file" x="476" y="227">412_Shop.lua</text>
+      <text class="file folder" x="450" y="252">data/</text>
+      <text x="592" y="77">counts, time, problems</text>
+      <text x="592" y="102">every object, like the Explorer</text>
+      <text x="592" y="127">how the game talks to its server</text>
+      <text x="592" y="152">which file is which script</text>
+      <text x="592" y="177">pictures, sounds, meshes</text>
+      <text x="592" y="202">the decompiled code</text>
+      <text x="592" y="252">properties of the objects</text>
+    </g>
+  </g>
+
+  <g class="phone">
+    <g clip-path="url(#card)">
+      <rect width="840" height="300" fill="#1c1c1f"/>
+      <rect x="512" width="328" height="300" fill="#121214"/>
+      <path d="M512 0V300" stroke="#3a3a3f" stroke-width="2"/>
+    </g>
+    <text class="title" x="36" y="90" font-size="58">Game Dumper</text>
+    <g font-size="34">
+      <text x="38" y="154">Saves what your client</text>
+      <text x="38" y="200">can see of a Roblox</text>
+      <text x="38" y="246">game as text files.</text>
+    </g>
+    <g font-size="32">
+      <text class="file" x="548" y="68">summary.txt</text>
+      <text class="file" x="548" y="114">tree.txt</text>
+      <text class="file" x="548" y="160">remotes.txt</text>
+      <text class="file folder" x="548" y="206">scripts/</text>
+      <text class="file folder" x="548" y="252">data/</text>
+    </g>
+  </g>
+
+  <rect x=".5" y=".5" width="839" height="299" rx="11.5" fill="none" stroke="#3a3a3f"/>
+</svg>

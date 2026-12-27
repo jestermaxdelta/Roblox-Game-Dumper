@@ -1,0 +1,14 @@
+# dumps hold the names of players, and other people's work
+game dumps/
+*.rbxl
+*.rbxlx
+
+# left behind by the tests
+tests/out/
+__pycache__/
+
+# private, never part of this repo
+utility.lua
+
+# made by the rights checker
+/rights/inventory.csv

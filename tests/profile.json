@@ -1,0 +1,584 @@
+{
+"classes": [
+{
+"class": "Part",
+"share": 0.13853,
+"props": {
+"Anchored": "bool",
+"Archivable": "bool",
+"BrickColor": "BrickColor.new",
+"CFrame": "CFrame.new",
+"CanCollide": "bool",
+"CanQuery": "bool",
+"CanTouch": "bool",
+"CastShadow": "bool",
+"Color": "Color3.new",
+"Massless": "bool",
+"Material": "Enum.Material",
+"Name": "string",
+"Position": "Vector3.new",
+"Reflectance": "number",
+"Shape": "Enum.PartType",
+"Size": "Vector3.new",
+"Transparency": "number"
+}
+},
+{
+"class": "MeshPart",
+"share": 0.11519,
+"props": {
+"Anchored": "bool",
+"Archivable": "bool",
+"BrickColor": "BrickColor.new",
+"CFrame": "CFrame.new",
+"CanCollide": "bool",
+"CanQuery": "bool",
+"CanTouch": "bool",
+"CastShadow": "bool",
+"Color": "Color3.new",
+"DoubleSided": "bool",
+"Massless": "bool",
+"Material": "Enum.Material",
+"MeshId": "string",
+"Name": "string",
+"Position": "Vector3.new",
+"Reflectance": "number",
+"Size": "Vector3.new",
+"TextureID": "string",
+"Transparency": "number"
+}
+},
+{
+"class": "UIGradient",
+"share": 0.11185,
+"props": {
+"Archivable": "bool",
+"Color": "ColorSequence.new",
+"Enabled": "bool",
+"Name": "string",
+"Offset": "Vector2.new",
+"Transparency": "NumberSequence.new"
+}
+},
+{
+"class": "Frame",
+"share": 0.10779,
+"props": {
+"Archivable": "bool",
+"BackgroundColor3": "Color3.new",
+"BackgroundTransparency": "number",
+"Name": "string",
+"Position": "UDim2.new",
+"Size": "UDim2.new",
+"Transparency": "number",
+"Visible": "bool"
+}
+},
+{
+"class": "UIStroke",
+"share": 0.09962,
+"props": {
+"Archivable": "bool",
+"Color": "Color3.new",
+"Enabled": "bool",
+"Name": "string",
+"Transparency": "number"
+}
+},
+{
+"class": "TextLabel",
+"share": 0.08389,
+"props": {
+"Archivable": "bool",
+"BackgroundColor3": "Color3.new",
+"BackgroundTransparency": "number",
+"Font": "Enum.Font",
+"Name": "string",
+"Position": "UDim2.new",
+"Size": "UDim2.new",
+"Text": "string",
+"TextColor3": "Color3.new",
+"TextSize": "number",
+"Transparency": "number",
+"Visible": "bool"
+}
+},
+{
+"class": "UICorner",
+"share": 0.0678,
+"props": {
+"Archivable": "bool",
+"Name": "string"
+}
+},
+{
+"class": "ImageLabel",
+"share": 0.04445,
+"props": {
+"Archivable": "bool",
+"BackgroundColor3": "Color3.new",
+"BackgroundTransparency": "number",
+"Image": "string",
+"ImageColor3": "Color3.new",
+"ImageTransparency": "number",
+"Name": "string",
+"Position": "UDim2.new",
+"ScaleType": "Enum.ScaleType",
+"Size": "UDim2.new",
+"Transparency": "number",
+"Visible": "bool"
+}
+},
+{
+"class": "Model",
+"share": 0.02858,
+"props": {
+"Archivable": "bool",
+"Name": "string"
+}
+},
+{
+"class": "Texture",
+"share": 0.02432,
+"props": {
+"Archivable": "bool",
+"Name": "string",
+"Texture": "string",
+"Transparency": "number"
+}
+},
+{
+"class": "StatsItem",
+"share": 0.01748,
+"props": {
+"Archivable": "bool",
+"DisplayName": "string",
+"Name": "string"
+}
+},
+{
+"class": "ParticleEmitter",
+"share": 0.017,
+"props": {
+"Archivable": "bool",
+"Brightness": "number",
+"Color": "ColorSequence.new",
+"Enabled": "bool",
+"LightEmission": "number",
+"LightInfluence": "number",
+"Name": "string",
+"Shape": "Enum.ParticleEmitterShape",
+"Size": "NumberSequence.new",
+"Texture": "string",
+"Transparency": "NumberSequence.new"
+}
+},
+{
+"class": "Attachment",
+"share": 0.0167,
+"props": {
+"Archivable": "bool",
+"CFrame": "CFrame.new",
+"Name": "string",
+"Position": "Vector3.new",
+"Visible": "bool"
+}
+},
+{
+"class": "UIScale",
+"share": 0.01305,
+"props": {
+"Archivable": "bool",
+"Name": "string"
+}
+},
+{
+"class": "Bone",
+"share": 0.00975,
+"props": {
+"Archivable": "bool",
+"CFrame": "CFrame.new",
+"Name": "string",
+"Position": "Vector3.new",
+"Visible": "bool"
+}
+},
+{
+"class": "Vector3Value",
+"share": 0.00896,
+"props": {
+"Archivable": "bool",
+"Name": "string",
+"Value": "Vector3.new"
+}
+},
+{
+"class": "TextButton",
+"share": 0.00889,
+"props": {
+"Archivable": "bool",
+"BackgroundColor3": "Color3.new",
+"BackgroundTransparency": "number",
+"Font": "Enum.Font",
+"Name": "string",
+"Position": "UDim2.new",
+"Size": "UDim2.new",
+"Text": "string",
+"TextColor3": "Color3.new",
+"TextSize": "number",
+"Transparency": "number",
+"Visible": "bool"
+}
+},
+{
+"class": "UIListLayout",
+"share": 0.00856,
+"props": {
+"Archivable": "bool",
+"Name": "string"
+}
+},
+{
+"class": "Beam",
+"share": 0.00606,
+"props": {
+"Archivable": "bool",
+"Brightness": "number",
+"Color": "ColorSequence.new",
+"Enabled": "bool",
+"LightEmission": "number",
+"LightInfluence": "number",
+"Name": "string",
+"Texture": "string",
+"Transparency": "NumberSequence.new"
+}
+},
+{
+"class": "ModuleScript",
+"share": 0.00486,
+"props": {
+"Archivable": "bool",
+"Name": "string"
+}
+},
+{
+"class": "UITextSizeConstraint",
+"share": 0.00457,
+"props": {
+"Archivable": "bool",
+"Name": "string"
+}
+},
+{
+"class": "PathfindingModifier",
+"share": 0.00385,
+"props": {
+"Archivable": "bool",
+"Name": "string"
+}
+},
+{
+"class": "Weld",
+"share": 0.00383,
+"props": {
+"Archivable": "bool",
+"Enabled": "bool",
+"Name": "string"
+}
+},
+{
+"class": "StringValue",
+"share": 0.00351,
+"props": {
+"Archivable": "bool",
+"Name": "string",
+"Value": "string"
+}
+},
+{
+"class": "Sound",
+"share": 0.00344,
+"props": {
+"Archivable": "bool",
+"Looped": "bool",
+"MaxDistance": "number",
+"Name": "string",
+"Playing": "bool",
+"SoundId": "string",
+"Volume": "number"
+}
+},
+{
+"class": "Animation",
+"share": 0.00336,
+"props": {
+"AnimationId": "string",
+"Archivable": "bool",
+"Name": "string"
+}
+},
+{
+"class": "SurfaceGui",
+"share": 0.00322,
+"props": {
+"Archivable": "bool",
+"Brightness": "number",
+"Enabled": "bool",
+"LightInfluence": "number",
+"MaxDistance": "number",
+"Name": "string",
+"Shape": "Enum.SurfaceGuiShape"
+}
+},
+{
+"class": "NoCollisionConstraint",
+"share": 0.00295,
+"props": {
+"Archivable": "bool",
+"Enabled": "bool",
+"Name": "string"
+}
+},
+{
+"class": "Folder",
+"share": 0.0025,
+"props": {
+"Archivable": "bool",
+"Name": "string"
+}
+},
+{
+"class": "NumberValue",
+"share": 0.00247,
+"props": {
+"Archivable": "bool",
+"Name": "string",
+"Value": "number"
+}
+},
+{
+"class": "WrapTarget",
+"share": 0.0019,
+"props": {
+"Archivable": "bool",
+"Name": "string"
+}
+},
+{
+"class": "WeldConstraint",
+"share": 0.00188,
+"props": {
+"Archivable": "bool",
+"Enabled": "bool",
+"Name": "string"
+}
+},
+{
+"class": "AnimationConstraint",
+"share": 0.00184,
+"props": {
+"Archivable": "bool",
+"Color": "BrickColor.new",
+"Enabled": "bool",
+"Name": "string",
+"Visible": "bool"
+}
+},
+{
+"class": "Decal",
+"share": 0.00184,
+"props": {
+"Archivable": "bool",
+"Name": "string",
+"Texture": "string",
+"Transparency": "number"
+}
+},
+{
+"class": "WedgePart",
+"share": 0.00184,
+"props": {
+"Anchored": "bool",
+"Archivable": "bool",
+"BrickColor": "BrickColor.new",
+"CFrame": "CFrame.new",
+"CanCollide": "bool",
+"CanQuery": "bool",
+"CanTouch": "bool",
+"CastShadow": "bool",
+"Color": "Color3.new",
+"Massless": "bool",
+"Material": "Enum.Material",
+"Name": "string",
+"Position": "Vector3.new",
+"Reflectance": "number",
+"Size": "Vector3.new",
+"Transparency": "number"
+}
+},
+{
+"class": "BallSocketConstraint",
+"share": 0.00178,
+"props": {
+"Archivable": "bool",
+"Color": "BrickColor.new",
+"Enabled": "bool",
+"Name": "string",
+"Visible": "bool"
+}
+},
+{
+"class": "BillboardGui",
+"share": 0.0013,
+"props": {
+"Archivable": "bool",
+"Brightness": "number",
+"Enabled": "bool",
+"LightInfluence": "number",
+"MaxDistance": "number",
+"Name": "string",
+"Size": "UDim2.new"
+}
+},
+{
+"class": "SpecialMesh",
+"share": 0.00123,
+"props": {
+"Archivable": "bool",
+"MeshId": "string",
+"Name": "string",
+"Offset": "Vector3.new"
+}
+},
+{
+"class": "InputBinding",
+"share": 0.00117,
+"props": {
+"Archivable": "bool",
+"DisplayName": "string",
+"Name": "string"
+}
+},
+{
+"class": "ScrollingFrame",
+"share": 0.00117,
+"props": {
+"Archivable": "bool",
+"BackgroundColor3": "Color3.new",
+"BackgroundTransparency": "number",
+"Name": "string",
+"Position": "UDim2.new",
+"ScrollingDirection": "Enum.ScrollingDirection",
+"Size": "UDim2.new",
+"Transparency": "number",
+"Visible": "bool"
+}
+},
+{
+"class": "UnionOperation",
+"share": 0.00111,
+"props": {
+"Anchored": "bool",
+"Archivable": "bool",
+"BrickColor": "BrickColor.new",
+"CFrame": "CFrame.new",
+"CanCollide": "bool",
+"CanQuery": "bool",
+"CanTouch": "bool",
+"CastShadow": "bool",
+"Color": "Color3.new",
+"Massless": "bool",
+"Material": "Enum.Material",
+"Name": "string",
+"Position": "Vector3.new",
+"Reflectance": "number",
+"Size": "Vector3.new",
+"Transparency": "number"
+}
+},
+{
+"class": "BodyPartDescription",
+"share": 0.00078,
+"props": {
+"Archivable": "bool",
+"Color": "Color3.new",
+"Name": "string"
+}
+},
+{
+"class": "RunningAverageItemInt",
+"share": 0.0007,
+"props": {
+"Archivable": "bool",
+"DisplayName": "string",
+"Name": "string"
+}
+},
+{
+"class": "UIAspectRatioConstraint",
+"share": 0.0007,
+"props": {
+"Archivable": "bool",
+"Name": "string"
+}
+},
+{
+"class": "RemoteEvent",
+"share": 0.00068,
+"props": {
+"Archivable": "bool",
+"Name": "string"
+}
+}
+],
+"depth": {
+"1": 600,
+"2": 1265,
+"3": 10930,
+"4": 34532,
+"5": 34218,
+"6": 25508,
+"7": 17801,
+"8": 27407,
+"9": 29525,
+"10": 28988,
+"11": 18576,
+"12": 12766,
+"13": 5637,
+"14": 2749,
+"15": 1127,
+"16": 495,
+"17": 97,
+"18": 9,
+"19": 4,
+"20": 1
+},
+"attrs": {
+"9": 8,
+"1": 7106,
+"2": 1988,
+"168": 2,
+"4": 219,
+"5": 269,
+"178": 1,
+"171": 1,
+"169": 1,
+"162": 1,
+"10": 2,
+"11": 7,
+"7": 59,
+"19": 1,
+"3": 414,
+"6": 32,
+"8": 5,
+"15": 1,
+"28": 5,
+"29": 2,
+"12": 1,
+"84": 1,
+"88": 1,
+"86": 1,
+"83": 1
+},
+"total": 252235
+}
