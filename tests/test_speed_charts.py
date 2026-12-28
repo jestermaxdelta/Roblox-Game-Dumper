@@ -78,8 +78,10 @@ class SpeedCharts(unittest.TestCase):
         for name in speed.PICTURES.values():
             svg = files[name]
             ElementTree.fromstring(svg)
-            for text in (">3 to 8 s<", ">8.3 s<", ">71,821<", ">6,240<", ">Three<", "71,721 objects", "331 scripts", "Game Dumper 1.1.0"):
+            for text in (">3.3 s<", ">8.3 s<", ">Three<", "71,721 objects", "331 scripts", "Game Dumper 1.1.0"):
                 self.assertIn(text, svg)
+            for text in (">3 to 8 s<", "71,821", "6,240", "per second"):  # no totals above the bars
+                self.assertNotIn(text, svg)
             self.assertNotIn("PRIVATE_", svg)
         # A history from before 1.1 only knows "v1" and has no steps.
         for run in runs.values():
@@ -101,7 +103,7 @@ class SpeedCharts(unittest.TestCase):
         # A single game is shown step by step.
         for small in (False, True):
             svg = speed.chart([run], "1.1.0", "light", small)
-            for text in (">" + run["title"] + " saved in<", ">8.3 s<", ">Find every object<", ">Save every setting<", ">Link scripts and remotes<"):
+            for text in (f">{run['title']}: 100 objects in 8.3 s<", ">Find every object<", ">Save every setting<", ">Link scripts and remotes<"):
                 self.assertIn(text, svg)
         # Without a folder of scripts, and without the steps, less is shown and nothing breaks.
         run["scripts_done"] = None
@@ -115,7 +117,6 @@ class SpeedCharts(unittest.TestCase):
         for small in (False, True):
             svg = speed.chart(games, "1.1.0", "light", small)
             ElementTree.fromstring(svg)
-            self.assertIn(">12<", svg)
             self.assertIn("The 8 newest games", svg)
             self.assertIn(">Game 8<", svg)
             self.assertNotIn(">Game 9<", svg)
@@ -239,7 +240,7 @@ class SpeedCharts(unittest.TestCase):
         self.update("publish")
         self.assertEqual(self.git("rev-parse", "HEAD"), self.git("rev-parse", "origin/main"))
         self.assertIn("| Second | 100 | 331 | 3.3 s |", self.git("show", "origin/main:README.md"))
-        self.assertIn(">3.3 s<", self.git("show", "origin/main:" + speed.PICTURES["light", False]))
+        self.assertIn(">Second: 100 objects in 3.3 s<", self.git("show", "origin/main:" + speed.PICTURES["light", False]))
         self.assertEqual(self.git("diff", "--name-only", "HEAD"), "")
         self.assertNotIn("draft", self.git("ls-tree", "--name-only", "origin/main"))
 
