@@ -77,7 +77,7 @@ The dumps of four live games were 54 to 143 MB with version 1.1.0.
 
 - **No message at all:** press `F9` and look for `[dump]`. If it is not there, paste the whole file again and run it.
 - **`This executor cannot save files`:** use one that has the three functions above.
-- **Roblox closes during a dump:** join and run it again. The old folder still has the tree and remotes.
+- **Roblox closes during a dump:** join and run it again. The old folder may already have the tree and remotes.
 - **The game stutters:** set `WorkPerFrame = 0.02` at the top of `dump.lua`.
 
 [More messages](GUIDE.md#what-the-console-says) · [Guide](GUIDE.md) · [Changes](CHANGELOG.md)
