@@ -148,6 +148,7 @@ Tried with three real dumps of 46,137 to 69,391 objects. Each took 3 to 7 second
 | `Problem, 3 times: ...` | Something was left out. The dump goes on. `summary.txt` has the list. |
 | `script took too long` | The decompiler did not answer in 20 seconds. The bytecode is saved. After three in a row without any answer it is not asked any more. |
 | `script without source` | Neither the decompiler nor the bytecode gave anything. |
+| `Empty bytecode` in a script file | Your client never got the code of that script. That is normal. |
 | `property not readable` | One object did not give this property. All its other properties are saved. |
 | `property given up` | Three objects refused it and none gave it, so the other objects of the class were not asked. |
 | `limit reached` | `MaxInstances` or `MaxDepth` cut the dump. |
@@ -215,6 +216,10 @@ python tools/make_props.py API-Dump.json
 ```
 
 For a class that is not in the list, the dumper asks `getproperties` of the executor.
+
+### The speed graph
+
+[`tools/`](tools/README.md) explains how the graph in the readme is drawn and updated.
 
 ### The rights checker
 

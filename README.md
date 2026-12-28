@@ -1,22 +1,14 @@
 # Game Dumper
 
-A script that saves a Roblox game as text files you can search: objects, properties, remotes, asset ids and script code. For developers who want to see how a game is built, find the script behind a button, or compare two versions.
+A script that saves what your client can see of a Roblox game as text files you can search: objects, properties, remotes, asset ids and script code. Use it to see how a game is built, find the script behind a button, or compare two versions.
 
-**Get it:** copy [`dump.lua`](dump.lua). That one file is the whole dumper. The [ZIP](https://github.com/jestermaxdelta/Roblox-Game-Dumper/archive/refs/heads/main.zip) adds the tool that makes a [Studio place file](#open-a-dump-in-studio).
+**Know this first.** It runs in an executor, a program that runs scripts in your Roblox client. Roblox does not allow executors, so your account is at risk whenever you use one. Roblox also crashed in one of nine live dumps with version 1.1.0, for a reason we have not found. The script only reads the game and sends nothing to its server. Use it for your own games, or games you may copy.
 
-Use it for your own games, or games you may copy. It runs in an executor, a program that runs scripts in your Roblox client. **Roblox does not allow executors, so your account is at risk whenever you use one.**
+**Get it:** [`dump.lua`](dump.lua) is the whole dumper.
 
-## What a dump looks like
-
-`tree.txt` lists every object with its class and number:
+A piece of `tree.txt`, from an invented game:
 
 ```text
-ReplicatedStorage [ReplicatedStorage] #12
-  Remotes [Folder] #13
-    BalanceChanged [RemoteEvent] #14
-    BuyLantern [RemoteEvent] #15
-    GetPrices [RemoteFunction] #16
-  LanternData [ModuleScript] #17
 StarterGui [StarterGui] #18
   ShopGui [ScreenGui] #19
     Window [Frame] #20
@@ -25,27 +17,7 @@ StarterGui [StarterGui] #18
     Shop [LocalScript] #23
 ```
 
-`remotes.txt` shows the code that talks to the server:
-
-```text
-RemoteEvent  0  ReplicatedStorage.Remotes.BuyLantern
-    sent from 23_Shop.lua:9  Remotes.BuyLantern:FireServer(name, amount)
-RemoteFunction  -  ReplicatedStorage.Remotes.GetPrices
-    sent from 23_Shop.lua:5  local prices = Remotes.GetPrices:InvokeServer()
-```
-
-So line 9 of the Shop script, object 23, tells the server what you buy. The 0 means that nothing on your client listens to that remote.
-
-<sub>Real output of `dump.lua`, run outside Roblox on a small invented game.</sub>
-
-| Also in the folder | What it holds |
-|---|---|
-| `summary.txt` | What was saved, what is missing, what to open next |
-| `scripts/` | The code, one file per script |
-| `assets.txt` | Ids of pictures, sounds, meshes and animations |
-| `data/` | The properties of every object |
-
-[Every file explained](GUIDE.md#the-files-of-a-dump)
+For the remote `BuyLantern`, `remotes.txt` adds `sent from 23_Shop.lua:9  Remotes.BuyLantern:FireServer(name, amount)`. So line 9 of the Shop script tells the server what you buy.
 
 ## Set it up
 
@@ -54,19 +26,17 @@ You need an executor with `writefile`, `appendfile` and `makefolder`, and a deco
 1. **Join the game** and wait until your character is there.
 2. **Copy the script.** Open [`dump.lua`](dump.lua), press **Copy raw file** (the two squares next to **Raw**) and paste it into your executor.
 3. **Run it.** A message in the game says **Saving**, then **Done**. `F9` shows the progress.
-4. **Open the folder.** With Potassium, press `Win + R`, paste this line and press Enter:
+4. **Open the folder.** With Potassium, press `Win + R`, paste `%LOCALAPPDATA%\Potassium\workspace\game dumps` and press Enter. Other executors have their own `workspace` folder.
 
-   ```text
-   %LOCALAPPDATA%\Potassium\workspace\game dumps
-   ```
+Open the newest dump and start with `summary.txt`, which says what was saved and what is missing. To search all files at once, open the dump folder in VS Code and press `Ctrl + Shift + F`.
 
-   Other executors have their own `workspace` folder. Open the newest dump and start with `summary.txt`.
+| Also in the folder | What it holds |
+|---|---|
+| `scripts/` | The code, one file per script |
+| `assets.txt` | Ids of pictures, sounds, meshes and animations |
+| `data/` | The properties of every object |
 
-To search all files at once, open the dump folder in VS Code and press `Ctrl + Shift + F`.
-
-## Settings
-
-They are at the top of `dump.lua`, and you can leave them alone. `DecompileScripts = false` skips the code and saves time in games with thousands of scripts. `WorkPerFrame = 0.02` helps when the game stutters during a dump. [All settings](GUIDE.md#all-settings)
+The guide has [all files](GUIDE.md#the-files-of-a-dump), [all settings](GUIDE.md#all-settings) and the way to turn a dump into a [Studio place file](GUIDE.md#open-a-dump-in-studio), which nobody has opened in Studio yet.
 
 ## How long it takes
 
@@ -95,30 +65,19 @@ Each bar is the newest dump of one game, with version 1.1.0.
 
 <!-- speed-charts:end -->
 
-More objects and more scripts take longer. The dumps of four live games were 54 to 143 MB, most of it in `data/`.
+The dumps of four live games were 54 to 143 MB with version 1.1.0.
 
-## Open a dump in Studio
+## Limits
 
-`tools/to_place.luau` turns a dump into a place file with its objects and code. It worked on three real dumps, 3 to 7 seconds each, but **nobody has opened the result in Studio yet**. [Steps for Windows](GUIDE.md#open-a-dump-in-studio)
-
-## Before you run it
-
-- **Roblox crashed in one of nine live dumps**, for a reason we have not found. Do not run it while something in the game must not stop.
-- **The files hold player names and user ids**, yours too. Look through a dump before you share it.
-- **It only reads the game.** It sends nothing to the server and asks Roblox only for the game's name.
+- **Player names and user ids are in the files**, yours too. Look through a dump before you share it.
 - **Not in a dump:** server code, terrain, and anything the game has not sent to your client.
 - **Scripts are decompiled.** Comments are gone and names can differ.
 
 ## When something goes wrong
 
-| What you see | What to do |
-|---|---|
-| No message at all | Press `F9` and look for lines with `[dump]`. If there are none, paste the whole file again and run it. |
-| `This executor cannot save files` | Use one that has the three functions above. |
-| Roblox closes during a dump | Join and run it again. The old folder still has the tree and remotes. |
-| A script says `Empty bytecode` | That is normal. Your client never got its code. |
-| A script ends in `.luac` | The executor could not decompile it. This is the bytecode. |
+- **No message at all:** press `F9` and look for `[dump]`. If it is not there, paste the whole file again and run it.
+- **`This executor cannot save files`:** use one that has the three functions above.
+- **Roblox closes during a dump:** join and run it again. The old folder still has the tree and remotes.
+- **The game stutters:** set `WorkPerFrame = 0.02` at the top of `dump.lua`.
 
-[More messages](GUIDE.md#what-the-console-says)
-
-[Guide](GUIDE.md) · [Changes](CHANGELOG.md) · [Update the speed graph](tools/README.md) · [Check the rights to your assets](rights/README.md)
+[More messages](GUIDE.md#what-the-console-says) · [Guide](GUIDE.md) · [Changes](CHANGELOG.md)
