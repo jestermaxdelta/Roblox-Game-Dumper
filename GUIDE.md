@@ -113,11 +113,18 @@ Each line is one object. Parents always come before their children. Here it is o
 
 `tools/to_place.luau` turns a dump into a place file. It needs [lune](https://github.com/lune-org/lune) 0.11.1, a program that runs Luau on your PC.
 
-```sh
-lune run tools/to_place.luau "<dump folder>"
+1. [Download the ZIP](https://github.com/jestermaxdelta/Roblox-Game-Dumper/archive/refs/heads/main.zip) of this project and unpack it.
+2. Get [lune 0.11.1](https://github.com/lune-org/lune/releases/tag/v0.11.1). For most Windows PCs the right file is `lune-0.11.1-windows-x86_64.zip`. Put its `lune.exe` next to `dump.lua`.
+3. Open a terminal in that folder. In Windows 11, right-click an empty spot and choose **Open in Terminal**.
+4. Right-click your dump folder and choose **Copy as path**. Type `.\lune run tools/to_place.luau` and a space, paste the path and press Enter. The path already has its quotes:
+
+```powershell
+.\lune run tools/to_place.luau "<dump folder>"
 ```
 
-The [readme](README.md#open-a-dump-in-studio) has the steps for Windows one by one. A second path after the folder is the name of the file to write. Without it the tool writes `place.rbxl` into the dump folder. The text of the scripts is in it. The tool also takes dumps of version 1.0.
+It is done when it says `wrote ... place.rbxl`. Open `place.rbxl` in your dump folder with Studio.
+
+A second path after the folder is the name of the file to write. Without it the tool writes `place.rbxl` into the dump folder. The text of the scripts is in it. The tool also takes dumps of version 1.0.
 
 Tried with three real dumps of 46,137 to 69,391 objects. Each took 3 to 7 seconds. The places have 21,825 to 57,052 objects, because the Players service with the screens, and Roblox's own services, are left out on purpose. The characters that stood in the map are in the place file, with the names of their players. The files were read back with lune. **Nobody has opened one in Studio yet.** Terrain is missing, so hills and water are not there.
 
