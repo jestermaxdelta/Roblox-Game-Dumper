@@ -212,31 +212,17 @@ def chart(games, version, theme, small):
                    f'text-anchor="{anchor}"{extra}>{escape(value)}</text>')
 
     if small:
-        width, left, right, top, row, bar = 400, 22, 378, 208, 52 if many else 48, 12
+        width, left, right, top, row, bar = 400, 22, 378, 24 if many else 64, 52 if many else 48, 12
         x0, x1 = left, right - 48
-        title, hero, stats, stat_y, stat_size = 36, 88, (22, 142, 250), 134, 19
     else:
-        width, left, right, top, row, bar = 880, 32, 848, 158, 52 if many else 38, 14
+        width, left, right, top, row, bar = 880, 32, 848, 24 if many else 70, 52 if many else 38, 14
         x0, x1 = 250 if many else 220, right - 52
-        title, hero, stats, stat_y, stat_size = 44, 102, (486, 616, 730), 80, 24
     bottom = top + row * len(rows)
     height = bottom + (62 if rows else 16)
 
-    objects = sum(g["objects"] for g in games)
-    speed = f"{objects / sum(g['seconds'] for g in games):,.0f}"
-    if many:
-        text(left, title, 14 if small else 15, "A whole game saved in", "ink", 600)
-        numbers = [(f"{len(games)}", "games"), (f"{objects:,}", "objects"), (speed, "objects per second")]
-        stats = (22, 112, 250) if small else (506, 594, 730)
-    else:
-        text(left, title, 14 if small else 15, shorten(run["title"], 30 if small else 40) + " saved in", "ink", 600)
-        numbers = [(f"{objects:,}", "objects"), (speed, "objects per second")]
-        if run.get("scripts"):
-            numbers.insert(1, (f"{run['scripts'][1]:,}", "scripts"))
-    text(left - 2, hero, 50 if small else 56, span_text(games) if many else seconds_text(total), "ink", 600, extra=' letter-spacing="-1.5"')
-    for x, (value, label) in zip(stats, numbers):
-        text(x, stat_y, stat_size, value, "ink", 600)
-        text(x, stat_y + 21, 12 if small else 13, label, "soft")
+    if not many:  # The steps do not say which game it is and how long all of them took.
+        text(left, 36 if small else 42, 14 if small else 15,
+             f"{shorten(run['title'], 20 if small else 40)}: {run['objects']:,} objects in {seconds_text(total)}", "ink", 600)
 
     # Keeps a gridline from running through the letters.
     clear = f' paint-order="stroke" stroke="{c["surface"]}" stroke-width="5" stroke-linejoin="round"'

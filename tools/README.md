@@ -1,7 +1,7 @@
 # The tools
 
 - `speed_charts.py` and `install_speed_charts.ps1` keep the speed graph in the readme up to date. The rest of this page is about them.
-- `to_place.luau` turns a dump into a place file, see the [readme](../README.md#open-a-dump-in-studio).
+- `to_place.luau` turns a dump into a place file, see the [guide](../GUIDE.md#open-a-dump-in-studio).
 - `make_props.py` writes the list of properties inside `dump.lua`, see the [guide](../GUIDE.md).
 
 # The speed graph
